@@ -1,0 +1,8 @@
+# shadcn/ui 부품은 원래 형식을 유지합니다
+src/components/ui/
+
+.claude/
+.next/
+package-lock.json
+next-env.d.ts
+*.md
