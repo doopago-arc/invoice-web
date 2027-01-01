@@ -1,67 +1,77 @@
-# Next 스타터킷
+# 노션 견적서 뷰어
 
-Next.js, TypeScript, Tailwind CSS, shadcn/ui, lucide-react로 만든 범용 웹 스타터킷입니다.
+노션에 입력한 견적서를 클라이언트가 웹에서 확인하고 PDF로 내려받는 뷰어입니다.
 
-## 실행 방법
+- 발행자: 노션으로 견적서를 관리하는 1인 사업자·프리랜서
+- 클라이언트: 링크를 받아 견적서를 확인하는 고객 (가입과 노션 계정이 필요 없음)
 
-프로젝트 폴더에서 실행합니다.
+상세 요구사항은 [docs/PRD.md](docs/PRD.md)에 있습니다.
 
-```bash
-npm install     # 라이브러리 설치
-npm run dev     # 개발 서버: http://localhost:3000
-npm run lint    # 코드 규칙 검사
-npm run build   # 배포용 빌드
-```
+> 현재는 초기 설정 단계입니다. 첫 안내 화면, 404 화면, 오류 화면만 있고 견적서 기능은 아직 없습니다.
+
+## 주요 기능 (예정)
+
+| ID | 기능 | 설명 |
+| --- | --- | --- |
+| F001 | 노션 견적서 조회 | 노션에서 견적서와 항목을 읽기 전용으로 가져옴 |
+| F002 | 고유 링크 열람 | 발행 상태인 견적서만 고유 링크로 열람 |
+| F003 | 견적서 표시 | 항목, 공급가액, 부가세, 합계, 만료 여부 표시 |
+| F004 | PDF 다운로드 | 웹과 같은 내용을 A4 PDF로 저장 |
+| F005 | 예외 안내 | 열람 불가, 불러오기 실패, PDF 생성 실패 안내 |
 
 ## 화면
 
-| 주소 | 내용 |
+| 화면 | 상태 |
 | --- | --- |
-| `/` | 소개 첫 화면 |
-| `/about` | 기술 스택과 폴더 구조 |
-| `/dashboard` | 대시보드 (예시 데이터) |
-| `/dashboard/settings` | 테마 설정 |
+| 첫 화면 (`/`) | 고유 링크로 확인하라는 안내 |
+| 견적서 페이지 | 예정 |
+| 견적서 안내 페이지 | 예정 (지금은 공통 404·오류 화면에 문구만 준비) |
 
-> 주의: 로그인 기능이 없어 대시보드는 누구나 열 수 있습니다. 실제 데이터를 넣기 전에 인증을 추가하세요.
+내비게이션 메뉴는 없고 고유 링크로만 들어옵니다.
+
+## 기술 스택
+
+- Next.js 16.5.3 (App Router), React 19.3.1, TypeScript 5
+- Tailwind CSS 4.3.3, shadcn/ui (Base UI), lucide-react
+- next-themes (OS의 라이트·다크 설정을 따름), sonner, date-fns
+- 예정: `@notionhq/client` (노션 연동), `@react-pdf/renderer` (PDF 생성)
+
+## 설치와 실행
+
+Node.js 22.18 이상이 필요합니다.
+
+```bash
+npm install         # 라이브러리 설치
+npm run dev         # 개발 서버: http://localhost:3000
+npm run lint        # 코드 규칙 검사
+npm run typecheck   # 타입 검사
+npm run build       # 배포용 빌드
+npm start           # 빌드한 결과 실행
+```
+
+## 환경 변수 (예정)
+
+노션 연동을 만들 때 `.env.local`에 넣습니다. 지금 코드에서는 아직 읽지 않으며, 이름은 구현하면서 바뀔 수 있습니다. 모두 서버에서만 사용합니다.
+
+| 이름 | 내용 |
+| --- | --- |
+| `NOTION_API_KEY` | 노션 연결(integration) 접근 키 |
+| `NOTION_QUOTE_DATA_SOURCE_ID` | "견적서" 데이터 소스 ID |
+| `NOTION_ITEM_DATA_SOURCE_ID` | "견적 항목" 데이터 소스 ID |
 
 ## 폴더 구조와 규칙
 
 ```
 src/
-├─ app/                  주소와 연결되는 페이지
-│  ├─ (marketing)/       헤더 + 푸터 레이아웃 (괄호 이름은 주소에 없음)
-│  └─ dashboard/         사이드바 레이아웃
+├─ app/                  페이지, 404 화면, 오류 화면
 ├─ components/
-│  ├─ ui/                0층: shadcn 부품
-│  ├─ common/            1층: 공통 조합
-│  ├─ layout/            2층: 헤더, 푸터, 사이드바
-│  └─ sections/          3층: 화면의 구역
-├─ config/site.ts        사이트 이름과 메뉴
-├─ hooks/                공용 hook
-└─ lib/                  형식 변환 함수, 예시 데이터
+│  ├─ ui/                shadcn 부품
+│  ├─ common/            공통 조합
+│  └─ providers.tsx      테마와 알림 설정
+├─ config/site.ts        사이트 이름과 설명
+└─ lib/                  형식 변환 함수
 ```
 
-아래층은 위층을 가져다 쓰지 않습니다. 파일 이름은 `site-header.tsx`, 컴포넌트 이름은 `SiteHeader`처럼 씁니다.
+화면의 구역은 `components/sections/`에 만듭니다. 아래층은 위층을 가져다 쓰지 않습니다.
 
-## 바꾸는 방법
-
-| 하고 싶은 일 | 방법 |
-| --- | --- |
-| 사이트 이름, 메뉴 | `src/config/site.ts` 수정 |
-| 색상 | `src/app/globals.css`의 `:root`와 `.dark` 수정 |
-| 페이지 추가 | `src/app/(marketing)/이름/page.tsx` 만들기 |
-| 부품 추가 | `npx shadcn add 이름` |
-| 대시보드 제거 | `app/dashboard`, `sections/dashboard`, `app-sidebar.tsx`, `dashboard-header.tsx` 삭제 후 `site.ts`와 첫 화면의 대시보드 링크 제거 |
-
-`src/components/ui/`의 파일은 일부를 직접 수정했으므로 `shadcn add`로 덮어쓰지 마세요.
-
-- 안내 문구를 한국어로 바꿨습니다. 다시 생성하면 영어로 돌아갑니다.
-- `sidebar.tsx`에는 새로고침 후 열림 상태를 쿠키에서 복원하는 코드를 추가했습니다. 다시 생성하면 이 기능이 사라집니다.
-
-## 필요할 때 추가하면 좋은 라이브러리
-
-| 용도 | 라이브러리 |
-| --- | --- |
-| 화면 사이의 상태 공유 | zustand |
-| 서버 데이터 요청과 캐시 | TanStack Query |
-| 폼과 입력 검사 | react-hook-form + zod |
+`src/components/ui/`의 파일은 안내 문구를 한국어로 바꿨으므로 `shadcn add`로 덮어쓰지 마세요.
