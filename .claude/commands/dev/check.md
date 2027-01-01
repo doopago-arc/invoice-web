@@ -1,5 +1,5 @@
 ---
-description: "lint, 타입 검사, build를 차례로 실행하고 결과를 쉽게 설명합니다"
+description: "lint, build, 타입 검사를 차례로 실행하고 결과를 쉽게 설명합니다"
 allowed-tools:
   [
     "Bash(npm run lint)",
@@ -23,8 +23,8 @@ allowed-tools:
 아래 명령을 순서대로 실행합니다. 하나가 실패해도 나머지를 모두 실행해 문제를 한 번에 모읍니다.
 
 1. `npm run lint`: 코드 규칙 검사
-2. `npx tsc --noEmit`: 타입 검사
-3. `npm run build`: 배포용 빌드
+2. `npm run build`: 배포용 빌드
+3. `npx tsc --noEmit`: 타입 검사 (`LayoutProps` 같은 타입은 build가 만들므로 build 다음에 실행)
 
 ## 결과 보고
 
