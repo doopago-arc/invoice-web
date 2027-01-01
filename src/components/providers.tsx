@@ -3,7 +3,6 @@
 import { ThemeProvider } from "next-themes";
 
 import { Toaster } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
 
 // 테마 스크립트는 서버에서 만든 HTML에서만 실행되면 됩니다.
 // 브라우저에서는 일반 글자로 취급해 React의 <script> 경고를 막습니다.
@@ -20,7 +19,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
       disableTransitionOnChange
       scriptProps={scriptProps}
     >
-      <TooltipProvider>{children}</TooltipProvider>
+      {children}
       <Toaster richColors />
     </ThemeProvider>
   );
