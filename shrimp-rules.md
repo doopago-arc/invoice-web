@@ -6,7 +6,7 @@ AI Agent 작업용 규칙이다. "(예정)"은 아직 없는 파일이다.
 
 - 앱: 노션 견적서를 고유 링크로 열람하고 PDF로 내려받는 뷰어
 - 스택: Next.js 16 App Router, React 19, TypeScript, Tailwind CSS 4, shadcn/ui(Base UI)
-- 설치됨: `@notionhq/client` 5.35.2(조회 코드는 Task 011에서 작성), `@react-pdf/renderer` 4.9.2(PDF 코드는 Task 013에서 작성)
+- 설치됨: `@notionhq/client` 5.35.2(조회 코드는 `src/lib/notion/`), `@react-pdf/renderer` 4.9.2(PDF 코드는 Task 013에서 작성)
 - 미설치: 테스트 도구
 
 ## 2. 기준 문서
