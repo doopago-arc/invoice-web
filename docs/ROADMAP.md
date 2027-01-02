@@ -18,8 +18,8 @@
 
 | 구분 | 내용 |
 |------|------|
-| 된 것 | 첫 화면 안내(`src/app/page.tsx`), 공통 레이아웃과 테마(`src/app/layout.tsx`, `src/components/providers.tsx`), 열람 불가 문구(`src/app/not-found.tsx`), 불러오기 실패 문구와 "다시 시도"(`src/app/error.tsx`), 보안 헤더(`next.config.ts`), 숫자·원화 형식 함수(`src/lib/format.ts`), 견적서 타입(`src/lib/quote/types.ts`), 임시 공급자 설정(`src/config/supplier.ts`), 금액 계산·만료 판정·필수 값 검사(`src/lib/quote/`), 더미 데이터로 보여주는 견적서 화면(`src/app/quotes/[id]/page.tsx`, `src/components/sections/quote/`), 노션 SDK 설치와 동작 확인(`@notionhq/client`), 노션 조회 코드(`src/lib/notion/`, 화면 연결 전), PDF 라이브러리 설치와 동작 확인(`@react-pdf/renderer`), 한글 글꼴 파일(`src/assets/fonts/`) |
-| 없는 것 | 견적서 화면과 노션 조회의 연결, PDF 생성과 저장 |
+| 된 것 | 첫 화면 안내(`src/app/page.tsx`), 공통 레이아웃과 테마(`src/app/layout.tsx`, `src/components/providers.tsx`), 열람 불가 문구(`src/app/not-found.tsx`), 불러오기 실패 문구와 "다시 시도"(`src/app/error.tsx`), 보안 헤더(`next.config.ts`), 숫자·원화 형식 함수(`src/lib/format.ts`), 견적서 타입(`src/lib/quote/types.ts`), 임시 공급자 설정(`src/config/supplier.ts`), 금액 계산·만료 판정·필수 값 검사(`src/lib/quote/`), 노션 데이터를 보여주는 견적서 화면(`src/app/quotes/[id]/page.tsx`, `src/components/sections/quote/`), 공개 조건(`get-published-quote.ts`), PDF 생성과 저장(`src/lib/quote/pdf/`, `src/app/quotes/[id]/pdf/route.ts`), 노션 SDK 설치와 동작 확인(`@notionhq/client`), 노션 조회 코드(`src/lib/notion/`), PDF 라이브러리 설치와 동작 확인(`@react-pdf/renderer`), 한글 글꼴 파일(`src/assets/fonts/`) |
+| 없는 것 | 배포, 실제 공급자 정보 |
 | 고쳐야 할 것 | 없음 |
 | 설치 안 됨 | 테스트 도구 |
 
@@ -257,7 +257,7 @@
   - ✅ 첫 화면, 열람 불가, 불러오기 실패 화면을 공통 안내 카드로 통일 (문구는 그대로)
   - 완료 조건: 360px과 1280px, 라이트·다크에서 가로 스크롤이 없고, 하단 바가 마지막 내용을 가리지 않음
 
-### Phase 3: 핵심 기능 구현
+### Phase 3: 핵심 기능 구현 ✅
 
 **목표**: 더미 데이터를 실제 노션 데이터로 바꾸고 계산, 공개 조건, PDF를 완성한다.
 **시작 조건**: Phase 2 완료, 결정 3, 4, 6, 7, 8, 9, 10번, A
@@ -306,7 +306,8 @@
     - 복구: 올바른 키로 되돌리고 서버 재시작 → 새로고침 → Q-01이 다시 표시됨. 중복 클릭은 버튼이 없는 조회 코드라 제외하고 Task 012에서 확인
     - 직접 확인(인터넷 연결 끊기): 제외 (사용자 요청). "불러오기 실패" 처리는 코드로 확인
 
-- **Task 012: 공개 조건 적용과 페이지 데이터 교체**
+- **Task 012: 공개 조건 적용과 페이지 데이터 교체** ✅ - 완료
+  - See: /tasks/012-published-quote.md
   - 관련 기능: F001, F002, F003, F005 / 선행: Task 007, Task 008, Task 010, Task 011
   - `src/lib/quote/get-published-quote.ts`(예정)에서 소속 데이터베이스 확인 → 상태 "발행" 확인 → 필수 값 검사 → 계산 순서로 처리. 페이지와 PDF가 같은 함수를 사용
   - 열람 불가는 `notFound()`, 불러오기 실패는 오류를 던져 `error.tsx`로 연결
@@ -331,7 +332,8 @@
     - 복구(계속 실패, 중복 클릭): 잘못된 키 상태 → "다시 시도"를 빠르게 두 번 클릭 → 불러오기 실패 안내 유지, 버튼을 다시 누를 수 있음
     - 복구(데이터 수정): Q-05의 빈 단가를 채움 → 결정 10번의 반영 시점 이후 "다시 시도" 클릭 → 금액이 표시됨. 확인 후 단가를 다시 비움
 
-- **Task 013: 견적서 PDF 문서 구현**
+- **Task 013: 견적서 PDF 문서 구현** ✅ - 완료
+  - See: /tasks/013-quote-pdf.md
   - 관련 기능: F004 / 선행: Task 005, Task 010
   - `src/lib/quote/pdf/quote-document.tsx`(예정)에 A4 문서 작성. 입력은 웹과 같은 표시용 타입
   - 웹과 같은 항목, 금액, 공급자, 비고, "기간 만료" 표시. 금액을 다시 계산하지 않음
@@ -351,7 +353,8 @@
     - 복구: 글꼴 경로를 되돌림 → 다시 클릭 → PDF 저장
     - 직접 확인: A4 크기, 한글 깨짐, 굵기, 웹 화면과 나란히 놓고 모든 항목 비교
 
-- **Task 014: PDF 다운로드 연동 구현**
+- **Task 014: PDF 다운로드 연동 구현** ✅ - 완료
+  - See: /tasks/014-pdf-download.md
   - 관련 기능: F004, F005 / 선행: Task 008, Task 012, Task 013
   - `src/app/quotes/[id]/pdf/route.ts`(예정)에서 공개 조건을 다시 확인한 뒤 PDF 생성
   - 열람 불가, 불러오기 실패, 생성 실패를 응답 코드로 구분하고, 내부 오류 내용은 응답에 넣지 않음
@@ -374,7 +377,8 @@
     - 복구(상태 초기화): 생성 실패 문구가 보이는 상태 → 첫 화면(`/`)으로 이동한 뒤 `browser_navigate_back`으로 돌아오기 → 오류 문구와 생성 중 표시가 남아 있지 않음
     - 직접 확인: 저장된 PDF를 열어 금액과 만료 표시가 웹과 같은지 확인
 
-- **Task 015: 핵심 기능 통합 테스트**
+- **Task 015: 핵심 기능 통합 테스트** ✅ - 완료
+  - See: /tasks/015-integration-test.md
   - 관련 기능: F001~F005 / 선행: Task 012, Task 014
   - `npm run build` 후 `npm start`에서 Playwright MCP로 전체 흐름 테스트 (개발 서버는 오류 화면이 다르게 보일 수 있음)
   - 회귀 테스트: Task 010~014의 시나리오를 실제 노션 시험 데이터로 다시 실행. 제거한 시험 화면이 필요한 시나리오는 견적서 페이지에서 확인
