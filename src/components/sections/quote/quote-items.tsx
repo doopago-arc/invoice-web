@@ -25,20 +25,22 @@ export function QuoteItems({ items }: { items: QuoteItemView[] }) {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>항목</TableHead>
-                <TableHead className="hidden text-right sm:table-cell">
+                <TableHead className="pl-0">항목</TableHead>
+                <TableHead className="hidden pl-6 text-right sm:table-cell">
                   수량
                 </TableHead>
-                <TableHead className="hidden text-right sm:table-cell">
+                <TableHead className="hidden pl-6 text-right sm:table-cell">
                   단가
                 </TableHead>
-                <TableHead className="text-right">금액</TableHead>
+                <TableHead className="pr-0 pl-4 text-right sm:pl-6">
+                  금액
+                </TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {items.map((item) => (
                 <TableRow key={item.id}>
-                  <TableCell className="w-full wrap-anywhere whitespace-normal">
+                  <TableCell className="w-full pl-0 wrap-anywhere whitespace-normal">
                     {item.name}
                     <span className="mt-1 block text-xs text-muted-foreground sm:hidden">
                       {/* 금액이 숫자 중간에서 끊기지 않게 묶음 단위로만 줄을 바꿉니다 */}
@@ -50,13 +52,13 @@ export function QuoteItems({ items }: { items: QuoteItemView[] }) {
                       </span>
                     </span>
                   </TableCell>
-                  <TableCell className="hidden text-right tabular-nums sm:table-cell">
+                  <TableCell className="hidden pl-6 text-right tabular-nums sm:table-cell">
                     {formatNumber(item.quantity)}
                   </TableCell>
-                  <TableCell className="hidden text-right tabular-nums sm:table-cell">
+                  <TableCell className="hidden pl-6 text-right tabular-nums sm:table-cell">
                     {formatCurrency(item.unitPrice)}
                   </TableCell>
-                  <TableCell className="text-right tabular-nums">
+                  <TableCell className="pr-0 pl-4 text-right tabular-nums sm:pl-6">
                     {formatCurrency(item.amount)}
                   </TableCell>
                 </TableRow>

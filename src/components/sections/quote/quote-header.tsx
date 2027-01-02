@@ -7,7 +7,7 @@ import type { QuoteView } from "@/lib/quote/types";
 // 제목, 견적 번호, 발행일, 유효기간을 보여줍니다.
 export function QuoteHeader({ quote }: { quote: QuoteView }) {
   return (
-    <Card className="shadow-sm [--card-spacing:--spacing(5)]">
+    <Card className="shadow-sm">
       <CardContent className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
         <div className="space-y-2">
           {/* 색을 구분하기 어려워도 알 수 있도록 글자로 표시합니다 */}

@@ -16,7 +16,8 @@ export function QuoteView({
 }) {
   return (
     // wrap-anywhere: 띄어쓰기 없는 긴 글자도 화면 밖으로 넘치지 않게 합니다
-    <div className="mx-auto max-w-3xl space-y-4 wrap-anywhere">
+    // **:data-[slot=card]: 모든 카드의 안쪽 여백을 같게 해 제목과 내용의 왼쪽 선을 맞춥니다
+    <div className="mx-auto max-w-3xl space-y-4 wrap-anywhere **:data-[slot=card]:[--card-spacing:--spacing(5)] sm:**:data-[slot=card]:[--card-spacing:--spacing(6)]">
       <QuoteHeader quote={quote} />
       <QuoteParties clientName={quote.clientName} />
       <QuoteItems items={quote.items} />

@@ -41,19 +41,19 @@ export function PdfDownloadButton({
   }
 
   return (
-    <div className="space-y-3 rounded-xl bg-card/95 p-4 shadow-lg ring-1 ring-foreground/10 backdrop-blur">
+    <div className="space-y-3 rounded-xl bg-card px-5 py-3 shadow-lg ring-1 ring-foreground/10 sm:px-6 dark:ring-foreground/25">
       {/* 눈에는 보이지 않고 화면 낭독기에 진행 상황을 알립니다.
           맨 앞에 두어야 아래쪽에 빈 간격이 생기지 않습니다 */}
       <p role="status" className="sr-only">
         {isGenerating ? "PDF를 만들고 있습니다." : ""}
       </p>
       {hasFailed && (
-        <Alert variant="destructive">
+        <Alert variant="destructive" className="py-3">
           <AlertDescription className="space-y-2">
             <p>{isGenerating ? "다시 만드는 중입니다." : FAILURE_MESSAGE}</p>
             <Button
               variant="outline"
-              className="data-disabled:opacity-50"
+              className="h-11 w-full px-6 text-foreground data-disabled:opacity-50 sm:w-auto"
               disabled={isGenerating}
               focusableWhenDisabled
               onClick={handleDownload}
@@ -74,7 +74,7 @@ export function PdfDownloadButton({
         {/* focusableWhenDisabled: 생성 중에 클릭은 막되 키보드 초점은 유지합니다 */}
         <Button
           size="lg"
-          className="ml-auto data-disabled:opacity-50"
+          className="ml-auto h-11 grow px-5 data-disabled:opacity-50 sm:grow-0"
           disabled={isGenerating}
           focusableWhenDisabled
           onClick={handleDownload}

@@ -13,34 +13,38 @@ export function QuoteParties({ clientName }: { clientName: string }) {
 
   return (
     <div className="grid gap-4 sm:grid-cols-2">
-      <Card className="shadow-sm">
-        <CardHeader>
-          <CardTitle>
-            <h2>공급자</h2>
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5">
-            {supplierRows.map((row) => (
-              <div key={row.label} className="contents">
-                <dt className="text-muted-foreground">{row.label}</dt>
-                <dd>{row.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </CardContent>
-      </Card>
+      <section aria-labelledby="quote-supplier-title">
+        <Card className="h-full shadow-sm">
+          <CardHeader>
+            <CardTitle>
+              <h2 id="quote-supplier-title">공급자</h2>
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5">
+              {supplierRows.map((row) => (
+                <div key={row.label} className="contents">
+                  <dt className="text-muted-foreground">{row.label}</dt>
+                  <dd>{row.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </CardContent>
+        </Card>
+      </section>
 
-      <Card className="shadow-sm">
-        <CardHeader>
-          <CardTitle>
-            <h2>클라이언트</h2>
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <p className="text-lg font-semibold">{clientName}</p>
-        </CardContent>
-      </Card>
+      <section aria-labelledby="quote-client-title">
+        <Card className="h-full shadow-sm">
+          <CardHeader>
+            <CardTitle>
+              <h2 id="quote-client-title">클라이언트</h2>
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p className="text-lg font-semibold">{clientName}</p>
+          </CardContent>
+        </Card>
+      </section>
     </div>
   );
 }
