@@ -16,6 +16,7 @@
   "dependencies": {
     "@base-ui/react": "^1.10.0",
     "@notionhq/client": "^5.35.2",
+    "@react-pdf/renderer": "^4.9.2",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "date-fns": "^4.4.0",
