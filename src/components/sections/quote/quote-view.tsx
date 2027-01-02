@@ -7,13 +7,7 @@ import { QuoteSummary } from "@/components/sections/quote/quote-summary";
 import type { QuoteView as Quote } from "@/lib/quote/types";
 
 // 견적서 한 건의 구역을 순서대로 배치합니다.
-export function QuoteView({
-  quote,
-  pdfFails,
-}: {
-  quote: Quote;
-  pdfFails?: boolean;
-}) {
+export function QuoteView({ quote }: { quote: Quote }) {
   return (
     // wrap-anywhere: 띄어쓰기 없는 긴 글자도 화면 밖으로 넘치지 않게 합니다
     // **:data-[slot=card]: 모든 카드의 안쪽 여백을 같게 해 제목과 내용의 왼쪽 선을 맞춥니다
@@ -27,8 +21,8 @@ export function QuoteView({
       <div className="sticky bottom-4 z-10">
         <PdfDownloadButton
           key={quote.id}
+          quoteId={quote.id}
           total={quote.total}
-          simulateFailure={pdfFails}
         />
       </div>
     </div>
