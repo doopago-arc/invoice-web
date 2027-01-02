@@ -18,8 +18,8 @@
 
 | 구분 | 내용 |
 |------|------|
-| 된 것 | 첫 화면 안내(`src/app/page.tsx`), 공통 레이아웃과 테마(`src/app/layout.tsx`, `src/components/providers.tsx`), 열람 불가 문구(`src/app/not-found.tsx`), 불러오기 실패 문구와 "다시 시도"(`src/app/error.tsx`), 보안 헤더(`next.config.ts`), 숫자·원화 형식 함수(`src/lib/format.ts`) |
-| 없는 것 | 견적서 경로, 견적서 타입, 노션 연동, 금액 계산, PDF 생성, `components/sections` 폴더, `/tasks` 폴더 |
+| 된 것 | 첫 화면 안내(`src/app/page.tsx`), 공통 레이아웃과 테마(`src/app/layout.tsx`, `src/components/providers.tsx`), 열람 불가 문구(`src/app/not-found.tsx`), 불러오기 실패 문구와 "다시 시도"(`src/app/error.tsx`), 보안 헤더(`next.config.ts`), 숫자·원화 형식 함수(`src/lib/format.ts`), 견적서 타입(`src/lib/quote/types.ts`), 임시 공급자 설정(`src/config/supplier.ts`) |
+| 없는 것 | 견적서 경로, 노션 연동, 금액 계산, PDF 생성, `components/sections` 폴더 |
 | 고쳐야 할 것 | `formatDate`는 "12월 1일 (화)"처럼 **연도를 표시하지 않음** (Task 006). `components/ui/table.tsx`는 가로 스크롤과 줄바꿈 금지가 기본이라 그대로 쓰면 360px 조건에 어긋날 수 있음 (Task 007) |
 | 설치 안 됨 | `@notionhq/client`, `@react-pdf/renderer`, 테스트 도구 |
 
@@ -112,7 +112,7 @@
 | 번호 | 항목 | PRD 제안값 | 결정 시점 | 막히는 Task |
 |------|------|-----------|-----------|-------------|
 | 1 | 실제 공급자 정보와 웹·PDF에 표시할 범위 | 없음 | 표시 범위는 Phase 2 시작 전, 실제 값은 배포 전 | Task 007, 013, 017 |
-| 2 | 한글 글꼴 (굵기별 TTF/WOFF, 배포 가능한 라이선스) | 없음 | Task 005 시작 전 | Task 005, 006, 013 |
+| 2 | 한글 글꼴 (굵기별 TTF/WOFF, 배포 가능한 라이선스) | **결정: Pretendard(OFL, 굵기별 파일)** | 결정됨 (라이선스 원문은 Task 005에서 확인) | Task 005, 006, 013 |
 | 3 | PDF 파일 이름 규칙 | 견적 번호 포함 | Phase 3 시작 전 | Task 014 |
 | 4 | 노션 페이지 ID를 링크에 그대로 쓸지 (추측 난이도, 유출 시 상태를 내리는 것 외에 바꿀 방법이 없는 점) | 노션 페이지 ID 우선 검토 | Phase 3 시작 전 | Task 012, 018 |
 | 5 | 발행자가 고유 링크를 얻는 방법 | 없음 | Phase 4 시작 전 (4번과 함께 검토 권장) | Task 018 |
@@ -146,15 +146,16 @@
   - ✅ 주소 유출과 검색 노출을 막는 헤더 (`next.config.ts`)
   - 완료 조건: 위 파일이 코드에 있고 문구가 PRD와 같음 (실제 견적서 예외와의 연결은 Task 012)
 
-- **Task 002: 견적서 타입과 데이터 구조 정의** - 우선순위
+- **Task 002: 견적서 타입과 데이터 구조 정의** ✅ - 완료
+  - See: /tasks/002-quote-types.md
   - 관련 기능: F001, F003, F005 / 선행: 없음
-  - `src/lib/quote/types.ts`(예정)에 견적서와 견적 항목 타입 정의 (PRD 데이터 모델 기준)
-  - 화면과 PDF가 함께 쓰는 표시용 타입 정의: 항목 금액, 공급가액, 부가세, 합계, 만료 여부 포함
-  - 조회 결과를 정상 / 열람 불가 / 불러오기 실패로 나눈 타입 정의. 열람 불가의 세부 이유(없음, 미발행)는 화면 쪽에 넘기지 않음
-  - `src/config/supplier.ts`(예정)에 공급자 정보 구조 정의. 값은 임시임을 알 수 있게 적음
+  - ✅ `src/lib/quote/types.ts`에 견적서와 견적 항목 타입 정의 (PRD 데이터 모델 기준)
+  - ✅ 화면과 PDF가 함께 쓰는 표시용 타입 정의: 항목 금액, 공급가액, 부가세, 합계, 만료 여부 포함
+  - ✅ 조회 결과를 정상 / 열람 불가 / 불러오기 실패로 나눈 타입 정의. 열람 불가의 세부 이유(없음, 미발행)는 화면 쪽에 넘기지 않음
+  - ✅ `src/config/supplier.ts`에 공급자 정보 구조 정의. 값은 임시임을 알 수 있게 적음
   - 완료 조건: PRD 데이터 모델의 모든 필드가 타입에 있고 `npm run typecheck`가 통과함
 
-- **Task 003: 견적서 경로와 빈 페이지 구축**
+- **Task 003: 견적서 경로와 빈 페이지 구축** - 우선순위
   - 관련 기능: F002, F005 / 선행: Task 002
   - `src/app/quotes/[id]/page.tsx`(예정)에 제목만 있는 빈 페이지 생성
   - `cacheComponents` 규칙에 맞게 `params`를 `<Suspense>` 안에서 읽거나 `loading.tsx`(예정) 사용
