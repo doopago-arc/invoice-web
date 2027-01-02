@@ -18,8 +18,8 @@
 
 | 구분 | 내용 |
 |------|------|
-| 된 것 | 첫 화면 안내(`src/app/page.tsx`), 공통 레이아웃과 테마(`src/app/layout.tsx`, `src/components/providers.tsx`), 열람 불가 문구(`src/app/not-found.tsx`), 불러오기 실패 문구와 "다시 시도"(`src/app/error.tsx`), 보안 헤더(`next.config.ts`), 숫자·원화 형식 함수(`src/lib/format.ts`), 견적서 타입(`src/lib/quote/types.ts`), 임시 공급자 설정(`src/config/supplier.ts`) |
-| 없는 것 | 견적서 경로, 노션 연동, 금액 계산, PDF 생성, `components/sections` 폴더 |
+| 된 것 | 첫 화면 안내(`src/app/page.tsx`), 공통 레이아웃과 테마(`src/app/layout.tsx`, `src/components/providers.tsx`), 열람 불가 문구(`src/app/not-found.tsx`), 불러오기 실패 문구와 "다시 시도"(`src/app/error.tsx`), 보안 헤더(`next.config.ts`), 숫자·원화 형식 함수(`src/lib/format.ts`), 견적서 타입(`src/lib/quote/types.ts`), 임시 공급자 설정(`src/config/supplier.ts`), 빈 견적서 페이지(`src/app/quotes/[id]/page.tsx`) |
+| 없는 것 | 견적서 화면 내용, 노션 연동, 금액 계산, PDF 생성, `components/sections` 폴더 |
 | 고쳐야 할 것 | `formatDate`는 "12월 1일 (화)"처럼 **연도를 표시하지 않음** (Task 006). `components/ui/table.tsx`는 가로 스크롤과 줄바꿈 금지가 기본이라 그대로 쓰면 360px 조건에 어긋날 수 있음 (Task 007) |
 | 설치 안 됨 | `@notionhq/client`, `@react-pdf/renderer`, 테스트 도구 |
 
@@ -155,15 +155,16 @@
   - ✅ `src/config/supplier.ts`에 공급자 정보 구조 정의. 값은 임시임을 알 수 있게 적음
   - 완료 조건: PRD 데이터 모델의 모든 필드가 타입에 있고 `npm run typecheck`가 통과함
 
-- **Task 003: 견적서 경로와 빈 페이지 구축** - 우선순위
+- **Task 003: 견적서 경로와 빈 페이지 구축** ✅ - 완료
+  - See: /tasks/003-quote-route.md
   - 관련 기능: F002, F005 / 선행: Task 002
-  - `src/app/quotes/[id]/page.tsx`(예정)에 제목만 있는 빈 페이지 생성
-  - `cacheComponents` 규칙에 맞게 `params`를 `<Suspense>` 안에서 읽거나 `loading.tsx`(예정) 사용
-  - 탭 제목은 고정값 "견적서"로 둠. 견적 번호를 넣으면 미발행 견적서의 존재가 드러날 수 있음
-  - 견적서 안내 페이지는 별도 주소 없이 기존 `not-found.tsx`와 `error.tsx`로 도달하게 구성
+  - ✅ `src/app/quotes/[id]/page.tsx`에 제목만 있는 빈 페이지 생성
+  - ✅ `cacheComponents` 규칙 확인. 빈 페이지는 `params`를 읽지 않으며, 처음 읽는 작업에서 `<Suspense>`나 `loading.tsx` 사용
+  - ✅ 탭 제목은 고정값 "견적서"로 둠. 견적 번호를 넣으면 미발행 견적서의 존재가 드러날 수 있음
+  - ✅ 견적서 안내 페이지는 별도 주소 없이 기존 `not-found.tsx`와 `error.tsx`로 도달하게 구성
   - 완료 조건: `/quotes/아무값`에서 빈 견적서 페이지가, 없는 경로에서 열람 불가 안내가 열리고 `npm run build`가 통과함
 
-- **Task 004: 노션 연동 기술 시험**
+- **Task 004: 노션 연동 기술 시험** - 우선순위
   - 관련 기능: F001, F002 / 선행: Task 002
   - 준비: 노션에 PRD 구조의 시험용 데이터베이스 2개와 테스트 공통 규칙의 시험 데이터를 만들고, 둘 다 노션 연결(integration)에 공유
   - `@notionhq/client` 5.35.2 설치, 환경 변수는 README의 이름(`NOTION_API_KEY`, `NOTION_QUOTE_DATA_SOURCE_ID`, `NOTION_ITEM_DATA_SOURCE_ID`) 사용
