@@ -34,7 +34,7 @@ Next.js 16 App Router, React 19, Tailwind CSS 4, shadcn/ui를 씁니다. 경로 
 
 `app/**/page.tsx` → `components/sections` → `components/layout` → `components/common` → `components/ui`
 
-- `sections`와 `layout` 폴더는 아직 없습니다. 필요할 때 만듭니다.
+- `layout` 폴더는 아직 없습니다. 필요할 때 만듭니다.
 - 페이지는 제목과 `sections`의 구역을 배치합니다.
 - 내비게이션 메뉴와 로그인은 없습니다. 견적서는 고유 링크로만 들어옵니다.
 - 파일 이름은 `page-header.tsx`, 컴포넌트 이름은 `PageHeader`처럼 씁니다.
