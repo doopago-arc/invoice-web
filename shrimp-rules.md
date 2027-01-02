@@ -6,8 +6,8 @@ AI Agent 작업용 규칙이다. "(예정)"은 아직 없는 파일이다.
 
 - 앱: 노션 견적서를 고유 링크로 열람하고 PDF로 내려받는 뷰어
 - 스택: Next.js 16 App Router, React 19, TypeScript, Tailwind CSS 4, shadcn/ui(Base UI)
-- 설치됨: `@notionhq/client` 5.35.2(조회 코드는 Task 011에서 작성)
-- 미설치: `@react-pdf/renderer`(Task 005), 테스트 도구
+- 설치됨: `@notionhq/client` 5.35.2(조회 코드는 Task 011에서 작성), `@react-pdf/renderer` 4.9.2(PDF 코드는 Task 013에서 작성)
+- 미설치: 테스트 도구
 
 ## 2. 기준 문서
 
@@ -84,7 +84,7 @@ AI Agent 작업용 규칙이다. "(예정)"은 아직 없는 파일이다.
 - 폭 360px에서 가로 스크롤 없이 보여야 한다.
 - "기간 만료"는 색상만이 아니라 글자로 표시한다.
 - 만료 여부는 서버 시간대와 관계없이 한국 날짜로 판정한다.
-- PDF 글꼴은 굵기별 TTF/WOFF만 쓴다. 가변 글꼴을 쓰지 않는다.
+- PDF 글꼴은 굵기별 TTF/WOFF만 쓴다. 가변 글꼴을 쓰지 않는다. 글꼴과 라이선스는 `src/assets/fonts/`에 함께 둔다.
 
 ## 6. Next.js 설정 규칙
 

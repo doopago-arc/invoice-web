@@ -170,15 +170,10 @@
 | 아이콘 | lucide-react | ^1.96.0 |
 | 날짜 처리 | date-fns | ^4.4.0 |
 | 노션 연동 | `@notionhq/client` | ^5.35.2 |
+| PDF 생성 | `@react-pdf/renderer` | ^4.9.2 |
 | 패키지 관리 | npm | - |
 
-### 추가할 기술 (2026-12-31 확인, 아직 설치 안 함)
-
-| 용도 | 추천 | 추천 이유 | 확인한 내용 | 확인 필요 |
-|------|------|-----------|-------------|-----------|
-| PDF 생성 | `@react-pdf/renderer` 4.9.2 | React 컴포넌트로 A4 문서를 서버에서 생성 가능 | React 19 지원(v4.1.0부터), 글꼴은 TTF·WOFF만 지원, 가변 글꼴은 제대로 동작하지 않음 | Next.js 16에서 실제 동작, 선택한 한글 글꼴의 출력 |
-
-- 한글 PDF에는 굵기별로 나뉜 TTF 또는 WOFF 한글 글꼴 파일이 필요하다.
+- PDF 글꼴은 Pretendard의 굵기별 TTF(Regular, Bold)를 `src/assets/fonts/`에 라이선스(SIL OFL 1.1)와 함께 둔다.
 - 노션 접근 키는 서버에서만 사용한다.
 
 ## 확인 필요
@@ -204,4 +199,4 @@
 
 10. 노션 수정 내용이 웹에 반영되는 시점 (`cacheComponents`가 켜져 있어 `use cache` 사용 여부로 결정. 상태를 "작성 중"으로 내렸을 때의 즉시 차단 여부 포함)
 11. 배포 환경과 그 Node.js 버전 (22 이상 필요)
-12. `@react-pdf/renderer`의 Next.js 16 실제 동작 (`@notionhq/client`는 2027-01-02 확인함)
+12. 라이브러리의 Next.js 16 실제 동작: `@notionhq/client`, `@react-pdf/renderer` 모두 2027-01-02 확인함

@@ -18,10 +18,10 @@
 
 | 구분 | 내용 |
 |------|------|
-| 된 것 | 첫 화면 안내(`src/app/page.tsx`), 공통 레이아웃과 테마(`src/app/layout.tsx`, `src/components/providers.tsx`), 열람 불가 문구(`src/app/not-found.tsx`), 불러오기 실패 문구와 "다시 시도"(`src/app/error.tsx`), 보안 헤더(`next.config.ts`), 숫자·원화 형식 함수(`src/lib/format.ts`), 견적서 타입(`src/lib/quote/types.ts`), 임시 공급자 설정(`src/config/supplier.ts`), 빈 견적서 페이지(`src/app/quotes/[id]/page.tsx`), 노션 SDK 설치와 동작 확인(`@notionhq/client`, 조회 코드는 아직 없음) |
+| 된 것 | 첫 화면 안내(`src/app/page.tsx`), 공통 레이아웃과 테마(`src/app/layout.tsx`, `src/components/providers.tsx`), 열람 불가 문구(`src/app/not-found.tsx`), 불러오기 실패 문구와 "다시 시도"(`src/app/error.tsx`), 보안 헤더(`next.config.ts`), 숫자·원화 형식 함수(`src/lib/format.ts`), 견적서 타입(`src/lib/quote/types.ts`), 임시 공급자 설정(`src/config/supplier.ts`), 빈 견적서 페이지(`src/app/quotes/[id]/page.tsx`), 노션 SDK 설치와 동작 확인(`@notionhq/client`, 조회 코드는 아직 없음), PDF 라이브러리 설치와 동작 확인(`@react-pdf/renderer`), 한글 글꼴 파일(`src/assets/fonts/`) |
 | 없는 것 | 견적서 화면 내용, 노션 연동, 금액 계산, PDF 생성, `components/sections` 폴더 |
 | 고쳐야 할 것 | `formatDate`는 "12월 1일 (화)"처럼 **연도를 표시하지 않음** (Task 006). `components/ui/table.tsx`는 가로 스크롤과 줄바꿈 금지가 기본이라 그대로 쓰면 360px 조건에 어긋날 수 있음 (Task 007) |
-| 설치 안 됨 | `@react-pdf/renderer`, 테스트 도구 |
+| 설치 안 됨 | 테스트 도구 |
 
 ## 개발 워크플로우
 
@@ -113,7 +113,7 @@
 | 번호 | 항목 | PRD 제안값 | 결정 시점 | 막히는 Task |
 |------|------|-----------|-----------|-------------|
 | 1 | 실제 공급자 정보와 웹·PDF에 표시할 범위 | 없음 | 표시 범위는 Phase 2 시작 전, 실제 값은 배포 전 | Task 007, 013, 017 |
-| 2 | 한글 글꼴 (굵기별 TTF/WOFF, 배포 가능한 라이선스) | **결정: Pretendard(OFL, 굵기별 파일)** | 결정됨 (라이선스 원문은 Task 005에서 확인) | Task 005, 006, 013 |
+| 2 | 한글 글꼴 (굵기별 TTF/WOFF, 배포 가능한 라이선스) | **결정: Pretendard(OFL, 굵기별 파일)** | 결정됨 (SIL OFL 1.1 원문을 Task 005에서 확인, 글꼴과 함께 저장) | Task 005, 006, 013 |
 | 3 | PDF 파일 이름 규칙 | 견적 번호 포함 | Phase 3 시작 전 | Task 014 |
 | 4 | 노션 페이지 ID를 링크에 그대로 쓸지 (추측 난이도, 유출 시 상태를 내리는 것 외에 바꿀 방법이 없는 점) | 노션 페이지 ID 우선 검토 | Phase 3 시작 전 | Task 012, 018 |
 | 5 | 발행자가 고유 링크를 얻는 방법 | 없음 | Phase 4 시작 전 (4번과 함께 검토 권장) | Task 018 |
@@ -123,7 +123,7 @@
 | 9 | 표시 순서가 비었거나 겹칠 때의 정렬 | 없음 | Phase 3 시작 전 | Task 011 |
 | 10 | 노션 수정 내용의 반영 시점과, 상태를 내렸을 때 즉시 차단할지 | 없음 | Phase 3 시작 전 | Task 012, 014, 016 |
 | 11 | 배포 환경과 Node.js 버전 | 환경은 없음, 버전은 22 이상 (`package.json`은 22.18 이상) | Phase 4 시작 전 | Task 017 |
-| 12 | 두 라이브러리의 Next.js 16 실제 동작 | **노션 SDK는 동작 확인(Task 004)**, PDF는 시험으로 확인 | Phase 1 안에서 확인 | Task 004, 005의 결과가 Phase 3 전체에 영향 |
+| 12 | 두 라이브러리의 Next.js 16 실제 동작 | **두 라이브러리 모두 동작 확인(Task 004, 005)** | 확인됨 | Task 004, 005의 결과가 Phase 3 전체에 영향 |
 | A | 노션 휴지통으로 옮긴 "발행" 견적서를 열람 불가로 처리할지 | 없음 | Phase 3 시작 전 | Task 012, 014 |
 | B | PDF 생성 실패 때 보여줄 오류 문구 | 없음 (PRD는 "오류 문구와 다시 시도"만 정함) | Phase 2 시작 전 | Task 008, 014 |
 
@@ -185,7 +185,8 @@
     - 복구: 올바른 키로 되돌리고 서버 재시작 → 새로고침 → Q-01이 다시 표시됨
     - 직접 확인: 인터넷 연결을 끊고 시험 화면 열기 → 오류 종류와 응답까지 걸린 시간을 기록
 
-- **Task 005: 한글 PDF 생성 기술 시험** - 우선순위
+- **Task 005: 한글 PDF 생성 기술 시험** ✅ - 완료
+  - See: /tasks/005-pdf-spike.md
   - 관련 기능: F004 / 선행: 없음 (결정 2번 필요, Task 004와 동시에 진행 가능)
   - `@react-pdf/renderer` 4.9.2 설치. 설치된 Next.js 문서의 자동 외부 패키지 목록에 이미 있으므로 `serverExternalPackages` 추가 설정이 필요한지 확인
   - 굵기별 TTF/WOFF 한글 글꼴 파일을 프로젝트에 넣고 등록 (가변 글꼴 제외)
@@ -208,7 +209,7 @@
 **시작 조건**: Phase 1 완료, 결정 1번(표시 범위), 6번(문구), B
 **끝나는 조건**: 더미 데이터로 정상, 기간 만료, 열람 불가, 불러오기 실패, PDF 생성 실패 화면을 모두 확인 가능
 
-- **Task 006: 더미 데이터와 공통 표시 규칙 준비**
+- **Task 006: 더미 데이터와 공통 표시 규칙 준비** - 우선순위
   - 관련 기능: F003 / 선행: Task 002
   - `src/lib/quote/sample-quotes.ts`(예정)에 정상, 기간 만료, 비고 없음, 긴 항목명, 항목 100개 이상 데이터 작성. 금액은 계산된 값을 직접 적음
   - 상태별 더미 주소(예: `/quotes/sample-expired`) 연결. Task 012에서 제거

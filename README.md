@@ -35,7 +35,8 @@
 - Tailwind CSS 4.3.3, shadcn/ui (Base UI), lucide-react
 - next-themes (OS의 라이트·다크 설정을 따름), sonner, date-fns
 - `@notionhq/client` 5.35.2 (노션 연동, 설치와 동작 확인까지 마침)
-- 예정: `@react-pdf/renderer` (PDF 생성)
+- `@react-pdf/renderer` 4.9.2 (PDF 생성, 설치와 동작 확인까지 마침)
+- Pretendard 글꼴 (`src/assets/fonts/`, SIL OFL 1.1)
 
 ## 설치와 실행
 
