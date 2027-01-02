@@ -25,7 +25,7 @@ export default function ErrorPage({
       title="견적서를 불러오지 못했습니다."
       description="잠시 후 다시 시도해 주세요."
     >
-      <Button size="lg" onClick={() => retry()}>
+      <Button size="lg" className="h-11 px-6" onClick={() => retry()}>
         다시 시도
       </Button>
     </NoticeCard>

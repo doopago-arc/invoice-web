@@ -16,7 +16,7 @@ export function NoticeCard({
 }) {
   return (
     <main className="flex flex-1 items-center justify-center bg-muted/40 px-4 py-10">
-      <Card className="w-full max-w-md text-center shadow-sm [--card-spacing:--spacing(8)]">
+      <Card className="w-full max-w-md text-center shadow-sm [--card-spacing:--spacing(6)] sm:[--card-spacing:--spacing(8)]">
         <CardContent className="flex flex-col items-center gap-4">
           <span className="flex size-14 items-center justify-center rounded-full bg-muted">
             <Icon className="size-7 text-muted-foreground" aria-hidden="true" />
