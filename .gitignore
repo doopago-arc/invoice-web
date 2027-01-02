@@ -44,3 +44,6 @@ next-env.d.ts
 
 # playwright
 /.playwright-mcp/
+
+# shrimp task manager
+/.claude/shrimp_data/
