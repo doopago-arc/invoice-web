@@ -1,7 +1,9 @@
 "use client"; // 오류 화면은 브라우저에서 동작해야 합니다
 
+import { TriangleAlertIcon } from "lucide-react";
 import { useEffect } from "react";
 
+import { NoticeCard } from "@/components/common/notice-card";
 import { Button } from "@/components/ui/button";
 
 export default function ErrorPage({
@@ -18,10 +20,14 @@ export default function ErrorPage({
 
   // 내부 정보가 새지 않도록 오류 내용은 화면에 보여주지 않습니다.
   return (
-    <main className="flex flex-1 flex-col items-center justify-center gap-4 p-6 text-center">
-      <h1 className="text-2xl font-semibold">견적서를 불러오지 못했습니다.</h1>
-      <p className="text-muted-foreground">잠시 후 다시 시도해 주세요.</p>
-      <Button onClick={() => retry()}>다시 시도</Button>
-    </main>
+    <NoticeCard
+      icon={TriangleAlertIcon}
+      title="견적서를 불러오지 못했습니다."
+      description="잠시 후 다시 시도해 주세요."
+    >
+      <Button size="lg" onClick={() => retry()}>
+        다시 시도
+      </Button>
+    </NoticeCard>
   );
 }
