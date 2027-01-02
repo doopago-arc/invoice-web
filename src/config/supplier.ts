@@ -8,3 +8,12 @@ export const supplierConfig = {
   address: "(임시) 주소",
   contact: "(임시) 연락처",
 };
+
+// 웹과 PDF가 같은 항목을 같은 순서로 보여주도록 한곳에 둡니다.
+export const supplierRows = [
+  { label: "상호", value: supplierConfig.companyName },
+  { label: "사업자등록번호", value: supplierConfig.businessNumber },
+  { label: "대표자", value: supplierConfig.representative },
+  { label: "주소", value: supplierConfig.address },
+  { label: "연락처", value: supplierConfig.contact },
+];
