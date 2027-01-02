@@ -2,6 +2,7 @@ import { PdfDownloadButton } from "@/components/sections/quote/pdf-download-butt
 import { QuoteHeader } from "@/components/sections/quote/quote-header";
 import { QuoteItems } from "@/components/sections/quote/quote-items";
 import { QuoteParties } from "@/components/sections/quote/quote-parties";
+import { QuoteSignature } from "@/components/sections/quote/quote-signature";
 import { QuoteSummary } from "@/components/sections/quote/quote-summary";
 import type { QuoteView as Quote } from "@/lib/quote/types";
 
@@ -15,14 +16,20 @@ export function QuoteView({
 }) {
   return (
     // wrap-anywhere: 띄어쓰기 없는 긴 글자도 화면 밖으로 넘치지 않게 합니다
-    <div className="space-y-8 wrap-anywhere">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-        <QuoteHeader quote={quote} />
-        <PdfDownloadButton key={quote.id} simulateFailure={pdfFails} />
-      </div>
+    <div className="mx-auto max-w-3xl space-y-4 wrap-anywhere">
+      <QuoteHeader quote={quote} />
       <QuoteParties clientName={quote.clientName} />
       <QuoteItems items={quote.items} />
       <QuoteSummary quote={quote} />
+      <QuoteSignature />
+      {/* sticky: 스크롤하는 동안 화면 아래에 붙고, 끝에서는 제자리에 놓입니다 */}
+      <div className="sticky bottom-4 z-10">
+        <PdfDownloadButton
+          key={quote.id}
+          total={quote.total}
+          simulateFailure={pdfFails}
+        />
+      </div>
     </div>
   );
 }

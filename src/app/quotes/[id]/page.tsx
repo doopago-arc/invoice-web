@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 export default function QuotePage({ params }: PageProps<"/quotes/[id]">) {
   return (
-    <main className="flex-1 py-10">
+    <main className="flex-1 bg-muted/40 py-6 sm:py-10">
       <Container>
         {/* 주소의 id는 요청이 와야 알 수 있어서 Suspense 안에서 읽습니다 */}
         <Suspense fallback={<QuoteSkeleton />}>
