@@ -22,6 +22,7 @@ npx shadcn add 이름  # UI 부품 추가
 - `/dev:check`: lint, build, 타입 검사를 차례로 실행
 - `/dev:new-page <경로> <제목>`: 규칙에 맞는 페이지 생성
 - `/dev:ui-check [주소]`: Playwright MCP로 화면 크기·테마·콘솔 오류 점검
+- `/dev:task-done <Task 번호>`: 완료 조건을 확인하고 로드맵에 ✅ 표시
 
 테스트 도구는 설치되어 있지 않습니다.
 
