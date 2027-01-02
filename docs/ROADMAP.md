@@ -18,10 +18,10 @@
 
 | 구분 | 내용 |
 |------|------|
-| 된 것 | 첫 화면 안내(`src/app/page.tsx`), 공통 레이아웃과 테마(`src/app/layout.tsx`, `src/components/providers.tsx`), 열람 불가 문구(`src/app/not-found.tsx`), 불러오기 실패 문구와 "다시 시도"(`src/app/error.tsx`), 보안 헤더(`next.config.ts`), 숫자·원화 형식 함수(`src/lib/format.ts`), 견적서 타입(`src/lib/quote/types.ts`), 임시 공급자 설정(`src/config/supplier.ts`), 빈 견적서 페이지(`src/app/quotes/[id]/page.tsx`) |
+| 된 것 | 첫 화면 안내(`src/app/page.tsx`), 공통 레이아웃과 테마(`src/app/layout.tsx`, `src/components/providers.tsx`), 열람 불가 문구(`src/app/not-found.tsx`), 불러오기 실패 문구와 "다시 시도"(`src/app/error.tsx`), 보안 헤더(`next.config.ts`), 숫자·원화 형식 함수(`src/lib/format.ts`), 견적서 타입(`src/lib/quote/types.ts`), 임시 공급자 설정(`src/config/supplier.ts`), 빈 견적서 페이지(`src/app/quotes/[id]/page.tsx`), 노션 SDK 설치와 동작 확인(`@notionhq/client`, 조회 코드는 아직 없음) |
 | 없는 것 | 견적서 화면 내용, 노션 연동, 금액 계산, PDF 생성, `components/sections` 폴더 |
 | 고쳐야 할 것 | `formatDate`는 "12월 1일 (화)"처럼 **연도를 표시하지 않음** (Task 006). `components/ui/table.tsx`는 가로 스크롤과 줄바꿈 금지가 기본이라 그대로 쓰면 360px 조건에 어긋날 수 있음 (Task 007) |
-| 설치 안 됨 | `@notionhq/client`, `@react-pdf/renderer`, 테스트 도구 |
+| 설치 안 됨 | `@react-pdf/renderer`, 테스트 도구 |
 
 ## 개발 워크플로우
 
@@ -93,6 +93,7 @@
 | Q-10 | 클라이언트명 일부만 굵게, 긴 항목명, 비고 없음 | 글자가 빠지지 않음 |
 | X-01 | 견적서가 아닌 다른 데이터베이스의 페이지 | 열람 불가 안내 |
 
+- 노션 "개발" 페이지에 만들어 둔 것: "시험 Q-01", "시험 Q-06", "시험 Q-07", "시험 Q-08"과 "시험 X" 데이터베이스의 X-01 (페이지 ID는 `tasks/004-notion-spike.md`). 나머지는 쓰는 Task에서 만듭니다. "시험 X"는 평소에 노션 연결에 공유하지 않은 상태라, 다른 데이터베이스의 페이지를 시험하려면 잠시 공유해야 합니다.
 - 화면의 금액 표기는 `formatCurrency` 형식(예: `₩12,345`)을 따릅니다.
 - **열람 불가 안내**: "견적서를 확인할 수 없습니다." / "링크를 보낸 분에게 문의해 주세요."
 - **불러오기 실패 안내**: "견적서를 불러오지 못했습니다."와 "다시 시도" 버튼 (필수 값 누락 시 문구는 결정 6번에 따름)
@@ -122,7 +123,7 @@
 | 9 | 표시 순서가 비었거나 겹칠 때의 정렬 | 없음 | Phase 3 시작 전 | Task 011 |
 | 10 | 노션 수정 내용의 반영 시점과, 상태를 내렸을 때 즉시 차단할지 | 없음 | Phase 3 시작 전 | Task 012, 014, 016 |
 | 11 | 배포 환경과 Node.js 버전 | 환경은 없음, 버전은 22 이상 (`package.json`은 22.18 이상) | Phase 4 시작 전 | Task 017 |
-| 12 | 두 라이브러리의 Next.js 16 실제 동작 | 시험으로 확인 | Phase 1 안에서 확인 | Task 004, 005의 결과가 Phase 3 전체에 영향 |
+| 12 | 두 라이브러리의 Next.js 16 실제 동작 | **노션 SDK는 동작 확인(Task 004)**, PDF는 시험으로 확인 | Phase 1 안에서 확인 | Task 004, 005의 결과가 Phase 3 전체에 영향 |
 | A | 노션 휴지통으로 옮긴 "발행" 견적서를 열람 불가로 처리할지 | 없음 | Phase 3 시작 전 | Task 012, 014 |
 | B | PDF 생성 실패 때 보여줄 오류 문구 | 없음 (PRD는 "오류 문구와 다시 시도"만 정함) | Phase 2 시작 전 | Task 008, 014 |
 
@@ -164,7 +165,8 @@
   - ✅ 견적서 안내 페이지는 별도 주소 없이 기존 `not-found.tsx`와 `error.tsx`로 도달하게 구성
   - 완료 조건: `/quotes/아무값`에서 빈 견적서 페이지가, 없는 경로에서 열람 불가 안내가 열리고 `npm run build`가 통과함
 
-- **Task 004: 노션 연동 기술 시험** - 우선순위
+- **Task 004: 노션 연동 기술 시험** ✅ - 완료
+  - See: /tasks/004-notion-spike.md
   - 관련 기능: F001, F002 / 선행: Task 002
   - 준비: 노션에 PRD 구조의 시험용 데이터베이스 2개와 테스트 공통 규칙의 시험 데이터를 만들고, 둘 다 노션 연결(integration)에 공유
   - `@notionhq/client` 5.35.2 설치, 환경 변수는 README의 이름(`NOTION_API_KEY`, `NOTION_QUOTE_DATA_SOURCE_ID`, `NOTION_ITEM_DATA_SOURCE_ID`) 사용
@@ -183,7 +185,7 @@
     - 복구: 올바른 키로 되돌리고 서버 재시작 → 새로고침 → Q-01이 다시 표시됨
     - 직접 확인: 인터넷 연결을 끊고 시험 화면 열기 → 오류 종류와 응답까지 걸린 시간을 기록
 
-- **Task 005: 한글 PDF 생성 기술 시험**
+- **Task 005: 한글 PDF 생성 기술 시험** - 우선순위
   - 관련 기능: F004 / 선행: 없음 (결정 2번 필요, Task 004와 동시에 진행 가능)
   - `@react-pdf/renderer` 4.9.2 설치. 설치된 Next.js 문서의 자동 외부 패키지 목록에 이미 있으므로 `serverExternalPackages` 추가 설정이 필요한지 확인
   - 굵기별 TTF/WOFF 한글 글꼴 파일을 프로젝트에 넣고 등록 (가변 글꼴 제외)

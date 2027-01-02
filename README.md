@@ -34,7 +34,8 @@
 - Next.js 16.5.3 (App Router), React 19.3.1, TypeScript 5
 - Tailwind CSS 4.3.3, shadcn/ui (Base UI), lucide-react
 - next-themes (OS의 라이트·다크 설정을 따름), sonner, date-fns
-- 예정: `@notionhq/client` (노션 연동), `@react-pdf/renderer` (PDF 생성)
+- `@notionhq/client` 5.35.2 (노션 연동, 설치와 동작 확인까지 마침)
+- 예정: `@react-pdf/renderer` (PDF 생성)
 
 ## 설치와 실행
 
@@ -52,6 +53,8 @@ npm start           # 빌드한 결과 실행
 ## 환경 변수 (예정)
 
 노션 연동을 만들 때 `.env.local`에 넣습니다. 지금 코드에서는 아직 읽지 않으며, 이름은 구현하면서 바뀔 수 있습니다. 모두 서버에서만 사용합니다.
+
+ID 두 개는 **데이터베이스 ID가 아니라 데이터 소스 ID**입니다. 노션 주소창에 보이는 값은 데이터베이스 ID이므로 그대로 넣으면 견적서를 찾지 못합니다. 데이터베이스 설정의 "데이터 소스 관리"에서 데이터 소스 ID를 복사합니다.
 
 | 이름 | 내용 |
 | --- | --- |
